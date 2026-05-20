@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>우리동네 화물주차장 | 남양주시</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-circles">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/2023_%EB%82%A8%EC%96%91%EC%A3%BC%EC%8B%9C_CI.png" alt="남양주시" style="height: 48px; width: auto; object-fit: contain; filter: brightness(0) invert(1);">
+                <span style="margin-left: 10px;">우리동네 화물주차장</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#mapSection" onclick="closeNav()">주차장 위치</a></li>
+                <li><a href="#" onclick="closeNav()">서비스 소개</a></li>
+                <li><a href="#" onclick="closeNav()">이용 안내</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn-contact">문의하기</button>
+                <button class="hamburger" id="hamburgerBtn" onclick="toggleNav()" aria-label="메뉴">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-banner">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-kicker">도심의 여유를 만드는 스마트 파킹 솔루션</span>
+            <h1>우리동네 화물주차장</h1>
+            <p>이제 화물차 주차도 집 근처에서 안전하게.<br>
+               민관협력 조성 및 남양주시 밤샘주차 허용구역 공식 지정</p>
+            <button class="btn-primary" onclick="document.getElementById('mapSection').scrollIntoView({behavior: 'smooth'})">
+                주차장 위치 확인하기 <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+        <div class="hero-scroll" onclick="document.getElementById('mapSection').scrollIntoView({behavior: 'smooth'})">
+            <span>Scroll Down</span>
+            <i class="fa-solid fa-chevron-down"></i>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- 현황 통합 섹션 -->
+        <section class="pricing-section" id="pricingSection">
+            <h2 class="section-title"><i class="fa-solid fa-square-parking"></i> 우리동네 화물주차장</h2>
+            
+            <!-- 탭 네비게이션 추가 -->
+            <div class="tabs-navigation">
+                <button class="tab-btn active" data-tab="status-tab">
+                    <i class="fa-solid fa-list-check"></i> 주차장 현황 & 요금
+                </button>
+                <button class="tab-btn" data-tab="details-tab" id="detailsTabBtn">
+                    <i class="fa-solid fa-circle-info"></i> 주차장 상세정보
+                </button>
+            </div>
+            
+            <!-- 탭 1: 현황 및 요금 -->
+            <div class="tab-content active" id="status-tab">
+                <div class="pricing-grid">
+                    
+                    <!-- Card 1 -->
+                    <div class="pricing-card">
+                        <div class="card-header">
+                            <span class="badge normal">운영중</span>
+                            <div class="icon-wrapper"><i class="fa-solid fa-square-parking"></i></div>
+                        </div>
+                        <h3>화도읍 묵현리 396-11</h3>
+    
+                        <div class="pricing-details" style="border-top: 1px solid var(--border-color); padding-top: 15px;">
+                            <div class="price-tier">
+                                <span class="condition">8m 이하</span>
+                                <span class="price">월 220,000원</span>
+                            </div>
+                            <div class="price-tier">
+                                <span class="condition">8m 초과</span>
+                                <span class="price">월 275,000원</span>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            <button onclick="focusMap(1)" class="btn-card btn-map"><i class="fa-solid fa-location-dot"></i> 위치 보기</button>
+                            <button onclick="openDetails(1)" class="btn-card btn-detail"><i class="fa-solid fa-circle-info"></i> 상세정보</button>
+                        </div>
+                    </div>
+    
+                    <!-- Card 2 -->
+                    <div class="pricing-card">
+                        <div class="card-header">
+                            <span class="badge normal">운영중</span>
+                            <div class="icon-wrapper"><i class="fa-solid fa-square-parking"></i></div>
+                        </div>
+                        <h3>화도읍 마석우리 90</h3>
+    
+                        <div class="pricing-details" style="border-top: 1px solid var(--border-color); padding-top: 15px;">
+                            <div class="price-tier">
+                                <span class="condition">8m 이하</span>
+                                <span class="price">월 250,000원</span>
+                            </div>
+                            <div class="price-tier">
+                                <span class="condition">8m 초과</span>
+                                <span class="price">월 300,000원</span>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            <button onclick="focusMap(2)" class="btn-card btn-map"><i class="fa-solid fa-location-dot"></i> 위치 보기</button>
+                            <button onclick="openDetails(2)" class="btn-card btn-detail"><i class="fa-solid fa-circle-info"></i> 상세정보</button>
+                        </div>
+                    </div>
+    
+                    <!-- Card 3 -->
+                    <div class="pricing-card">
+                        <div class="card-header">
+                            <span class="badge normal">운영중</span>
+                            <div class="icon-wrapper"><i class="fa-solid fa-square-parking"></i></div>
+                        </div>
+                        <h3>화도읍 가곡리 277</h3>
+    
+                        <div class="pricing-details" style="border-top: 1px solid var(--border-color); padding-top: 15px;">
+                            <div class="price-tier">
+                                <span class="condition">8m 이하</span>
+                                <span class="price">월 220,000원</span>
+                            </div>
+                            <div class="price-tier">
+                                <span class="condition">8m 초과</span>
+                                <span class="price">월 275,000원</span>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            <button onclick="focusMap(3)" class="btn-card btn-map"><i class="fa-solid fa-location-dot"></i> 위치 보기</button>
+                            <button onclick="openDetails(3)" class="btn-card btn-detail"><i class="fa-solid fa-circle-info"></i> 상세정보</button>
+                        </div>
+                    </div>
+    
+                    <!-- Card 4 -->
+                    <div class="pricing-card">
+                        <div class="card-header">
+                            <span class="badge normal">운영중</span>
+                            <div class="icon-wrapper"><i class="fa-solid fa-square-parking"></i></div>
+                        </div>
+                        <h3>진접읍 부평리 804</h3>
+    
+                        <div class="pricing-details" style="border-top: 1px solid var(--border-color); padding-top: 15px;">
+                            <div class="price-tier">
+                                <span class="condition">7m 이하</span>
+                                <span class="price">월 198,000원</span>
+                            </div>
+                            <div class="price-tier">
+                                <span class="condition">7m 초과</span>
+                                <span class="price">월 275,000원</span>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            <button onclick="focusMap(4)" class="btn-card btn-map"><i class="fa-solid fa-location-dot"></i> 위치 보기</button>
+                            <button onclick="openDetails(4)" class="btn-card btn-detail"><i class="fa-solid fa-circle-info"></i> 상세정보</button>
+                        </div>
+                    </div>
+    
+                    <!-- Card 5 -->
+                    <div class="pricing-card">
+                        <div class="card-header">
+                            <span class="badge normal">운영중</span>
+                            <div class="icon-wrapper"><i class="fa-solid fa-square-parking"></i></div>
+                        </div>
+                        <h3>화도읍 녹촌리 83</h3>
+    
+                        <div class="pricing-details" style="border-top: 1px solid var(--border-color); padding-top: 15px;">
+                            <div class="price-tier">
+                                <span class="condition">8m 이하</span>
+                                <span class="price">월 220,000원</span>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            <button onclick="focusMap(5)" class="btn-card btn-map"><i class="fa-solid fa-location-dot"></i> 위치 보기</button>
+                            <button onclick="openDetails(5)" class="btn-card btn-detail"><i class="fa-solid fa-circle-info"></i> 상세정보</button>
+                        </div>
+                    </div>
+    
+                    <!-- Card 6 -->
+                    <div class="pricing-card">
+                        <div class="card-header">
+                            <span class="badge normal">운영중</span>
+                            <div class="icon-wrapper"><i class="fa-solid fa-square-parking"></i></div>
+                        </div>
+                        <h3>진접읍 팔야리 437</h3>
+                        <div class="pricing-details" style="border-top: 1px solid var(--border-color); padding-top: 15px;">
+                            <div class="price-tier">
+                                <span class="condition">기본 요금</span>
+                                <span class="price">월 275,000원</span>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            <button onclick="focusMap(6)" class="btn-card btn-map"><i class="fa-solid fa-location-dot"></i> 위치 보기</button>
+                            <button onclick="openDetails(6)" class="btn-card btn-detail"><i class="fa-solid fa-circle-info"></i> 상세정보</button>
+                        </div>
+                    </div>
+    
+                </div>
+            </div>
+            
+            <!-- 탭 2: 상세정보 -->
+            <div class="tab-content" id="details-tab">
+                <div class="details-layout">
+                    <!-- 좌측: 주차장 선택 리스트 -->
+                    <div class="details-sidebar">
+                        <div class="sidebar-title"><i class="fa-solid fa-list"></i> 주차장 선택</div>
+                        <div class="details-menu" id="detailsMenu">
+                            <!-- JS에서 동적 생성됨 -->
+                        </div>
+                    </div>
+                    
+                    <!-- 우측: 상세 정보 표시 영역 -->
+                    <div class="details-main" id="detailsMain">
+                        <!-- JS에서 동적 렌더링됨 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="map-section" id="mapSection">
+            <h2 class="section-title"><i class="fa-solid fa-map-location-dot"></i> 주차장 위치 지도</h2>
+            <div class="map-container">
+                <iframe id="mapIframe" src="vworld_map.html" title="우리동네 화물주차장 지도" frameborder="0" width="100%" height="100%"></iframe>
+            </div>
+        </section>
+
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 남양주시. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
